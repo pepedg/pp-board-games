@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10343c">
+<title>The Crew – missions and rules</title>
+<meta name="description" content="A fan-made guide to The Crew: The Quest for Planet Nine. Every mission’s goals, the rules, and your progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#missions">Skip to the missions</a>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="helmet" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f3efe2"/><circle cx="24" cy="24" r="17.5" fill="#0b2329"/><path d="M12 26a12 12 0 0 0 24 0c0-7-5-10-12-10s-12 3-12 10z" fill="#d99a6c"/><path d="M12 25c0-8 6-12 13-11 6 0 11 4 11 11-4-1-6-4-7-6-4 4-10 6-17 6z" fill="#3a2320"/><circle cx="19.5" cy="28" r="1.7" fill="#23140f"/><circle cx="28.5" cy="28" r="1.7" fill="#23140f"/><path d="M20.500 32.500q3.500 3 7 0" fill="none" stroke="#23140f" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="bar">
+  <a class="home" href="../" aria-label="All games">All games</a>
+  <nav aria-label="On this page"><a href="#missions">Missions</a><a href="#rules">Rules</a></nav>
+  <button id="who" type="button"><svg aria-hidden="true"><use href="#helmet"/></svg><span id="whoName">Add username</span></button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="words">
+    <h1>The Crew</h1>
+    <p>Fifty missions, one team, and almost no talking. See what each mission asks of you and keep track of how far you’ve come.</p>
+    <a class="go" id="next" href="#mission-1">Open mission 1</a>
+  </div>
+  <button class="rider" id="rider" type="button" aria-label="Spin the astronaut">
+    <svg viewBox="0 0 360 360" aria-hidden="true">
+      <g class="float">
+        <!-- surfboard -->
+        <g transform="rotate(-9 180 300)"><path d="M22 303C70 276 270 272 344 290c8 2 8 9 0 12-78 26-262 28-316 8-6-2-9-5-6-7z" fill="#f3efe2"/><path d="M60 300c70-14 190-17 262-6-70 13-190 17-262 6z" fill="#ffd36b"/><path d="M74 316l-10 26c14 0 24-9 30-24z" fill="#c9dcd8"/></g>
+        <!-- backpack and legs -->
+        <rect x="112" y="150" width="56" height="86" rx="18" fill="#c9dcd8"/>
+        <path d="M160 226c-6 22-26 28-30 58M206 224c26 12 34 28 30 48" fill="none" stroke="#ff8a3d" stroke-width="38" stroke-linecap="round"/>
+        <path d="M112 296q18-14 40-2M218 280q18-14 40-4" fill="none" stroke="#0b2329" stroke-width="20" stroke-linecap="round"/>
+        <!-- waving arm -->
+        <g class="wave"><path d="M146 172C112 170 92 150 82 118" fill="none" stroke="#ff8a3d" stroke-width="30" stroke-linecap="round"/><circle cx="79" cy="106" r="18" fill="#0b2329"/></g>
+        <!-- body -->
+        <path d="M134 158q48-22 96 0c8 30 6 62-8 84q-40 14-78 0c-14-24-18-54-10-84z" fill="#ff8a3d"/>
+        <rect x="156" y="186" width="54" height="30" rx="9" fill="#f3efe2"/><circle cx="170" cy="201" r="5" fill="#d8577f"/><circle cx="184" cy="201" r="5" fill="#3f9e78"/><circle cx="198" cy="201" r="5" fill="#ffd36b"/>
+        <!-- arm with a hand of cards -->
+        <g class="hand">
+          <g stroke="#f3efe2" stroke-width="4"><rect x="270" y="104" width="40" height="58" rx="7" fill="#d8577f" transform="rotate(-24 290 175)"/><rect x="270" y="104" width="40" height="58" rx="7" fill="#3c86c6" transform="rotate(-4 290 175)"/><rect x="270" y="104" width="40" height="58" rx="7" fill="#3f9e78" transform="rotate(16 290 175)"/><rect x="270" y="104" width="40" height="58" rx="7" fill="#ffd36b" transform="rotate(36 290 175)"/></g>
+          <path d="M222 174c22 16 42 16 62 4" fill="none" stroke="#ff8a3d" stroke-width="30" stroke-linecap="round"/><circle cx="292" cy="170" r="18" fill="#0b2329"/>
+        </g>
+        <!-- helmet -->
+        <circle cx="184" cy="92" r="72" fill="#f3efe2"/><circle cx="188" cy="92" r="59" fill="#0b2329"/>
+        <path d="M148 98c0 26 18 42 40 42s40-16 40-42c0-24-16-36-40-36s-40 12-40 36z" fill="#d99a6c"/>
+        <path d="M146 100c-4-30 18-48 44-46 24 0 42 16 40 44-12-4-20-12-24-22-14 14-34 22-60 24z" fill="#3a2320"/>
+        <circle cx="174" cy="108" r="5" fill="#23140f"/><circle cx="204" cy="108" r="5" fill="#23140f"/><path d="M178 122q12 10 23 0" fill="none" stroke="#23140f" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M144 70q12-22 32-26" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </button>
+</section>
+
+<section id="missions">
+  <div class="top"><h2>Missions</h2><p id="tally" aria-live="polite"></p></div>
+  <ol class="route" id="route"></ol>
+</section>
+
+<section id="rules">
+  <h2>How to play</h2>
+  <div class="rules">
+    <div><h3>The goal</h3><p>You win or lose a mission together. Most missions deal out <b>task cards</b>. Each shows a card that its owner must win in a trick. If someone else wins that card, the mission fails and you deal again.</p></div>
+    <div><h3>Before each mission</h3><ol>
+      <li>Shuffle the 40 cards and deal them all. With three players, one gets an extra card that is never played.</li>
+      <li>Whoever holds the <b>4 rocket</b> says so and is the <b>commander</b>.</li>
+      <li>Lay out the mission’s task cards face up. The commander picks one first, then everyone else in turn, clockwise, until none are left.</li>
+    </ol></div>
+    <div><h3>Playing a trick</h3><p>The commander leads the first trick, and the winner of each trick leads the next. You must <b>follow the colour</b> that was led if you can. The highest card of that colour wins.</p><p><b>Rockets are trumps</b> and beat every colour. You may only play one if you can’t follow, or if a rocket was led.</p></div>
+    <div><h3>Communicating</h3><p>Don’t say or hint at anything about your cards. Once per mission, <b>between tricks</b>, you may lay one coloured card face up with your radio token on it:</p>
+      <ul class="radio"><li><i class="t"></i><span><b>Top:</b> my highest of this colour</span></li><li><i class="m"></i><span><b>Middle:</b> my only one of this colour</span></li><li><i class="b"></i><span><b>Bottom:</b> my lowest of this colour</span></li></ul>
+      <p>It must be true when you do it. The card is still in your hand. Rockets can’t be shown.</p></div>
+    <div><h3>Distress signal</h3><p>Stuck? After the deal and before anyone communicates, you may agree to send it. Everyone passes <b>one card</b> to a neighbour, all in the same direction. Rockets can’t be passed. It counts as one extra attempt for the mission, and you may pass again on later tries.</p></div>
+    <div><h3>Two players</h3><p>A dummy hand plays as your third crew member. Set the 4 rocket aside, then lay out seven cards face down with seven face up on top. Shuffle the 4 rocket into the rest and deal 13 cards each.</p><p>The commander picks the dummy’s tasks and plays its face-up cards. A covered card is turned over after the trick.</p></div>
+    <div><h3>Five players</h3><p>From mission 25, in missions with task cards, one player may give one task to someone else before the first trick. Decide it together, without revealing your cards.</p></div>
+  </div>
+</section>
+</main>
+<footer><p>A fan-made guide to The Crew: The Quest for Planet Nine, designed by Thomas Sing and published by KOSMOS. Not affiliated with either. The story is in the game’s logbook, and the printed rules always win.</p></footer>
+
+<dialog id="mission" aria-labelledby="mTitle"><div class="sheet">
+  <div class="dhead"><h2 id="mTitle" tabindex="-1"></h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <div id="mBody"></div>
+  <div class="log">
+    <div class="tries"><span id="triesLabel">Attempts</span><div role="group" aria-labelledby="triesLabel"><button type="button" id="less" aria-label="One attempt fewer">−</button><output id="tries" aria-live="polite">0</output><button type="button" id="more" aria-label="One attempt more">+</button></div></div>
+    <button type="button" class="go" id="done"></button>
+  </div>
+  <div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="following">Next</button></div>
+</div></dialog>
+
+<dialog id="player" aria-labelledby="pTitle"><div class="sheet">
+  <div class="dhead"><h2 id="pTitle">Who’s flying?</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <form id="pForm" novalidate>
+    <label for="pName">Username</label>
+    <input id="pName" name="username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" aria-describedby="pHelp pError">
+    <p id="pError" role="alert"></p>
+    <p id="pHelp"></p>
+    <button class="go">Use this username</button>
+  </form>
+  <div id="pList"></div>
+</div></dialog>
+</body>
+</html>
