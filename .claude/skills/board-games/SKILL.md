@@ -53,7 +53,7 @@ Every page also has a link back to the shelf (`../`) near the top, and a footer 
 
 The owner calls it the *portada*. It is the first screen, marked with the class `cover`, and it should make people want to play.
 
-- **One scene from the game's theme, large.** An astronaut surfing through space, a kingfisher among the reeds, a hand turning over a seventh card. Not a logo, and not a copy of the box. The subject must come from the game itself. Don't invent a mascot that players won't recognise.
+- **One scene from the game's theme, large.** An astronaut surfing through space, a kingfisher among the reeds, two hands pulling at the same card. Not a logo, and not a copy of the box. The subject must come from the game itself. Don't invent a mascot that players won't recognise.
 - **The mood of the real game.** Look at its box first, and match its general feeling, such as retro, painterly or futuristic, with our own drawing, lettering and composition.
 - **Depth.** Build it in layers: background, title, subject, something in front. Let the subject overlap the title a little, as on a magazine cover, but keep the title readable. Flat shapes on a flat colour are not enough; use light, shadow and strong contrast.
 - **Lettering is part of the picture.** Pick a display typeface with character for this game, set it big, and compare several before choosing.

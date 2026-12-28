@@ -1,7 +1,7 @@
 # Flip 7
 
 - **Publisher:** The Op Games. Designer: Eric Olsen (With a Vengeance: with Alyssa Swatek).
-- **Edition:** the original and With a Vengeance. A switch in the setup section changes the rules shown. The counter supports both.
+- **Edition:** With a Vengeance, which is the box Pepe has. It is the default, and the cover is about it. The original is there as well. A switch in the setup section changes the rules shown. The counter supports both.
 
 ## Sources and what was checked
 
@@ -18,6 +18,6 @@
 - **The counter comes first.** It is based on the owner's own "Flip 7 Scorekeeper". Pepe asked for it on 2026-12-28.
 - Names and scores stay in the browser, under the key `flip-7`. `score.js` holds the scoring and nothing else.
 - Brutal Mode has no buttons of its own. "Type the score" accepts negative numbers in With a Vengeance.
-- **Look:** teal, navy, cream and coral. Big Shoulders Display for the title, big headings and numbers, Figtree for the rest. Pepe rejected a rounded typeface and then sent a photo of the With a Vengeance box (2026-12-28), read as wanting the mood of the box. Only a general retro colour range is shared with it. The lettering, scene and layout are ours.
-- **Cover:** flat inks, rays and printed dots, like an old card box. Six cards on the table and a hand turning the seventh. Tap it for another card, which may bust. Pepe rejected an invented ladybird on a house of cards, because it had nothing to do with the game (2026-12-28). Drawn by us, and none of it is taken from the box.
+- **Look:** brick red, navy, cream and teal. Big Shoulders Display for the title, big headings and numbers, Figtree for the rest. Pepe rejected a rounded typeface and then sent a photo of the With a Vengeance box (2026-12-28), read as wanting the mood of the box. Only a general retro colour range is shared with it. The lettering, scene and layout are ours.
+- **Cover:** six cards on the table and two rivals pulling at the seventh, because in With a Vengeance players take each other's cards. Flat inks, rays and printed dots. Tap it for another card, which may bust. Drawn by us, and none of it is taken from the box. Pepe rejected an invented ladybird mascot (2026-12-28).
 - **Left out on purpose:** the publisher's logo, card designs and characters. This is a counter and a guide, not a playable copy of the game.

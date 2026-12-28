@@ -96,7 +96,7 @@ app.addEventListener('click',e=>{
 render();
 
 /* the cover: turn over a seventh card. It busts if its number is already on the table */
-const TABLE=[12,3,9,5,8,11],FREE=[7,1,2,4,6,10],card=$('#seventh');let busy=false;
+const TABLE=[12,13,9,5,8,11],FREE=[7,0,1,2,3,4,6,10],card=$('#seventh');let busy=false;
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const squash=(from,to)=>card.animate({transform:[`scaleX(${from})`,`scaleX(${to})`]},{duration:130,easing:to?'ease-out':'ease-in',fill:'forwards'}).finished;
 $('#deal').onclick=async()=>{
