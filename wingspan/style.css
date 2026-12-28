@@ -48,6 +48,8 @@ section{padding:2.6rem 0 1.2rem}
 .menu a{display:flex;gap:.6rem;align-items:center;background:var(--surface);border-radius:14px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);font-weight:600;font-size:1.02rem}
 .menu a i{font-style:normal;font-size:1.3rem}
 
+.allgames{margin:1.2rem 0 0;text-align:center}.allgames a,footer a{display:inline-block;padding:.6rem 1rem}
+
 /* hero */
 .hero{position:relative;overflow:hidden;padding:calc(var(--top) + 3rem) 1.2rem 2.6rem;text-align:center;background:radial-gradient(120% 80% at 50% 0,color-mix(in srgb,var(--wet) 30%,transparent),transparent),linear-gradient(var(--bg),var(--bg))}
 .hero h1{font-size:clamp(3.6rem,18vw,6.5rem);color:var(--forest);margin:0}

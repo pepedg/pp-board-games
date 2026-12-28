@@ -1,0 +1,30 @@
+/* The shelf only. Each game folder has its own styles. */
+:root{color-scheme:light dark;--wall:#cfdde3;--ink:#17303b;--soft:#3d5865;--board:#e2bd84;--edge:#b98a4c;--shade:rgba(20,45,58,.28)}
+@media (prefers-color-scheme:dark){:root{--wall:#17303b;--ink:#e6eff2;--soft:#a9c0ca;--board:#a87b43;--edge:#76522a;--shade:rgba(0,0,0,.45)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:400 1.0625rem/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+main{width:100%;max-width:44rem;margin:0 auto;padding:clamp(3rem,12vh,7rem) 1.25rem 3rem}
+h1{font-size:clamp(2.75rem,13vw,5rem);line-height:.95;letter-spacing:-.035em;margin:0 0 .75rem}
+.intro{margin:0 0 clamp(3rem,10vh,6rem);color:var(--soft)}
+
+/* the pile stands on a shelf board */
+.pile{list-style:none;margin:0;padding:0 .75rem 1.75rem;position:relative}
+.pile::after{content:"";position:absolute;inset:auto -.25rem 0;height:1.75rem;background:linear-gradient(var(--board) 35%,var(--edge) 35%);border-radius:2px;box-shadow:0 1rem 1.25rem -.5rem var(--shade)}
+
+/* a game box seen from the side: the lid overlaps the base */
+.box{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"art name" "art facts";column-gap:1.1rem;align-items:center;min-height:6.5rem;padding:.9rem 1.25rem 1.3rem;color:#fff;text-decoration:none;background:var(--box);border-radius:3px 3px 1px 1px;transition:transform .18s ease-out}
+.box::after{content:"";position:absolute;inset:auto 0 0;height:.5rem;background:rgba(0,0,0,.3);border-radius:0 0 1px 1px}
+.pile li:nth-last-child(even){margin:0 1.1rem 0 .35rem}
+.pile li:nth-last-child(3n){margin:0 .3rem 0 1.4rem}
+.box svg{grid-area:art;width:3.75rem;fill:currentColor}
+.name{grid-area:name;align-self:end;font:700 2.1rem/1 var(--title,inherit)}
+.facts{grid-area:facts;align-self:start;display:flex;flex-wrap:wrap;gap:0 1.1rem;font-size:.95rem;margin-top:.3rem}
+.box:hover{transform:translateX(.6rem)}
+.box:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:1}
+@media (min-width:40rem){
+  .box{grid-template-columns:auto 1fr auto;grid-template-areas:"art name facts";column-gap:1.5rem;padding-inline:1.75rem}
+  .box svg{width:4.75rem}.name{align-self:center;font-size:3rem}
+  .facts{align-self:center;flex-direction:column;margin:0;text-align:right}
+}
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
+footer{width:100%;max-width:44rem;margin:auto auto 0;padding:1.5rem 1.25rem;font-size:.9rem;color:var(--soft)}
