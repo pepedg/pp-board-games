@@ -1,0 +1,16 @@
+/* Structure only. Give the game its own colours, typefaces and layout. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.55 system-ui,sans-serif;overflow-x:clip}
+button,a,summary{touch-action:manipulation}
+summary{cursor:pointer;padding:.75rem 0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;z-index:9;background:Canvas;padding:.6rem 1rem}
+main,footer{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.bar{display:flex;flex-wrap:wrap;gap:0 1.25rem;padding:calc(.4rem + env(safe-area-inset-top)) 1.25rem .4rem}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 1rem}
+.bar a{padding:.7rem 0}
+section{padding-top:3rem}
+p,li{max-width:38rem}
+footer{padding-block:3rem calc(2rem + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

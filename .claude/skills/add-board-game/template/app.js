@@ -1,0 +1,1 @@
+/* Interaction for this game. The rules must be readable without it. */
