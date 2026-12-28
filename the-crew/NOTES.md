@@ -20,4 +20,4 @@
 ## Files of its own
 
 - `missions.js`: the goals of each mission. The comment at the top explains the fields.
-- `progress.js` and `config.js`: progress per username, in the browser. See `progress-api/README.md` for sharing it between devices.
+- `progress.js`: progress in the browser, on one device. Pepe chose this over usernames and an online service (2026-12-28), to keep a public site simple.
