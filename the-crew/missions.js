@@ -2,7 +2,7 @@
    tasks: task cards to deal out. order: order tokens on them.
    radio: 'dead' = dead zone, or the first trick in which you may communicate.
    assign: 'one' = the commander gives all tasks to one player, 'share' = the commander hands them out.
-   rule: a special condition. */
+   rule: a special condition. show: cards to picture with it: r = rocket, p = pink, x = not allowed. */
 const N=k=>Array.from({length:k},(_,i)=>String(i+1));
 const A=k=>Array.from({length:k},(_,i)=>'›'.repeat(i+1));
 export const MISSIONS=[
@@ -14,15 +14,15 @@ export const MISSIONS=[
 {tasks:3,order:A(2),radio:'dead'},
 {tasks:3,order:['Ω']},
 {tasks:3,order:N(3)},
-{rule:'Win at least one trick with a 1. Rockets don’t count.'},
+{show:['1'],rule:'Win at least one trick with a 1. Rockets don’t count.'},
 {tasks:4},
 {tasks:4,order:N(1),rule:'The commander picks one player, who can’t communicate at all in this mission.'},
 {tasks:4,order:['Ω'],rule:'After the first trick, everyone draws one random card from the player on their right. Then play on.'},
-{rule:'Win a trick with each of the four rockets.'},
+{show:['r1','r2','r3','r4'],rule:'Win a trick with each of the four rockets.'},
 {tasks:4,order:A(3),radio:'dead'},
 {tasks:4,order:N(4)},
-{rule:'No trick may be won with a 9.'},
-{tasks:2,rule:'No trick may be won with a 9.'},
+{show:['x9'],rule:'No trick may be won with a 9.'},
+{tasks:2,show:['x9'],rule:'No trick may be won with a 9.'},
 {tasks:5,radio:2},
 {tasks:5,order:N(1),radio:3},
 {tasks:2,assign:'one'},
@@ -31,7 +31,7 @@ export const MISSIONS=[
 {tasks:5,order:N(5),rule:'Before anyone picks a task, you may swap two of the order tokens.'},
 {tasks:6,assign:'share'},
 {tasks:6,order:A(2),radio:'dead'},
-{rule:'Win two different tricks with a 1. Rockets don’t count.'},
+{show:['1','1'],rule:'Win two different tricks with a 1. Rockets don’t count.'},
 {tasks:3,assign:'one'},
 {tasks:6,order:['1','Ω'],radio:3},
 {radio:'dead',rule:'Keep the tricks even. At no point may anyone have won two more tricks than someone else.'},
@@ -49,9 +49,9 @@ export const MISSIONS=[
 {rule:'The commander asks who is ready. Answer only “yes” or “no”. The commander then picks one player, who must win the first and the last trick and nothing in between. Neither may be won with a rocket.'},
 {tasks:9},
 {tasks:9,assign:'share'},
-{rule:'Win a trick with each rocket, in order: 1, 2, 3, 4.'},
+{show:['r1','›','r2','›','r3','›','r4'],rule:'Win a trick with each rocket, in order: 1, 2, 3, 4.'},
 {tasks:9,order:A(3)},
-{rule:'Find out who holds the pink 9. The player on their left must win every pink card.'},
+{show:['p9'],rule:'Find out who holds the pink 9. The player on their left must win every pink card.'},
 {tasks:10},
 {tasks:3,order:['Ω'],rule:'The Ω task must be won in the very last trick.'},
 {tasks:10,order:A(3)},
