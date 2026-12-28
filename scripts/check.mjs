@@ -44,6 +44,7 @@ for(const g of games){
     else{if(at<last)problems.push(`${page}: "${id}" comes too early. The order is ${SECTIONS.join(', ')}`);last=at}
   }
   if(!html.includes('href="../"'))problems.push(`${page}: no link back to the shelf ("../")`);
+  if(!/class="[^"]*\bcover\b/.test(html))problems.push(`${page}: no cover (an element with the class "cover")`);
   if(!/<html lang="/.test(html))problems.push(`${page}: <html> has no lang`);
   if(!/name="description" content="[^"]+"/.test(html))problems.push(`${page}: no description`);
   if(!/fan-made/i.test(html)||!/not affiliated/i.test(html))problems.push(`${page}: say that it is fan-made and not affiliated with the publisher`);

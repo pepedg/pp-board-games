@@ -21,11 +21,11 @@ Write a few plain lines for each fixed section: `overview`, `setup`, `turn`, `sc
 - **What do people look up in the middle of a game?** That goes near the top and must be quick to find.
 - **What is hard to explain in words?** Give it a picture or something to try, like the player mat in Wingspan. One or two of these are enough.
 - **Is there a long list,** such as missions, roles or scenarios? Put it in a data file and draw it from there.
-- **Is there something to keep track of?** Copy the approach of `the-crew/progress.js`: saved in the browser, and the page works without it.
+- **Is there something to keep track of?** Save it in the browser, as `the-crew/progress.js` does for progress and `flip-7/app.js` for scores. The rules must be readable without it.
 
 ## 4. Design its own look
 
-Use the `frontend-design` skill. Take colours, typefaces and one memorable element from the game's theme, without imitating its art. Compare with the "Look" lines in the other games' `NOTES.md` so that no two look alike.
+Use the `frontend-design` skill. Take colours, typefaces and one memorable element from the game's theme, without imitating its art. Design the cover first, following "The cover and the level of design" in the `board-games` skill, and let the rest of the page follow from it. Compare with the "Look" lines in the other games' `NOTES.md` so that no two look alike.
 
 ## 5. Build
 
@@ -40,4 +40,4 @@ Go through the finished page line by line against the rulebook, above all number
 
 ## 7. Verify and hand over
 
-Follow "Verify" in the `board-games` skill. In the pull request, say which sources you used and what is unconfirmed.
+Follow "Verify" in the `board-games` skill, and look at a screenshot of the cover on a phone and on a computer. In the pull request, say which sources you used and what is unconfirmed.
