@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -119,21 +119,15 @@
   <h2>The four actions</h2>
   <div class="acts">
     <div class="card play"><h4><svg class="ic" aria-hidden="true"><use href="#i-bird"/></svg>Play a bird</h4><ol><li>Pick a card from your hand that lives in a row with space.</li><li>Pay its food. Any two food can stand in for one you lack.</li><li>Pay the column’s eggs, from any of your birds.</li><li>Place it in the first empty space of the row. If it has a “when played” power, use it now.</li></ol></div>
-    <div class="card forest"><h4><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>Gain food</h4><p>Take that many dice from the feeder, one at a time, and the matching food.</p><p><b>Where the space offers it:</b> give up one bird card for one more die.</p></div>
-    <div class="card grass"><h4><svg class="ic" aria-hidden="true"><use href="#i-grass"/></svg>Lay eggs</h4><p>Lay that many eggs on any of your birds, up to the limit on each card. Eggs that don’t fit are lost.</p><p><b>Where the space offers it:</b> pay one food for one more egg.</p></div>
-    <div class="card wetland"><h4><svg class="ic" aria-hidden="true"><use href="#i-water"/></svg>Draw cards</h4><p>Take that many cards from the tray, the deck or both. There is no hand limit.</p><p><b>Where the space offers it:</b> give up one egg for one more card.</p></div>
+    <div class="card forest"><h4><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>Gain food</h4><p>Take that many dice from the feeder, one at a time, and the matching food.</p><p><b>Optional, on some spaces:</b> give up one bird card for one more die.</p></div>
+    <div class="card grass"><h4><svg class="ic" aria-hidden="true"><use href="#i-grass"/></svg>Lay eggs</h4><p>Lay that many eggs on any of your birds, up to the limit on each card. Eggs that don’t fit are lost.</p><p><b>Optional, on some spaces:</b> pay one food for one more egg.</p></div>
+    <div class="card wetland"><h4><svg class="ic" aria-hidden="true"><use href="#i-water"/></svg>Draw cards</h4><p>Take that many cards from the tray, the deck or both. There is no hand limit.</p><p><b>Optional, on some spaces:</b> give up one egg for one more card.</p></div>
   </div>
-  <h3>Try it</h3>
-  <p>Tap a habitat to add a bird to it. Then choose an action and see how the reward grows.</p>
-  <div class="mat" id="mat"></div>
-  <div class="controls">
-    <button class="btn sm" data-act="food"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg>Gain food</button>
-    <button class="btn sm alt" data-act="eggs"><svg class="ic" aria-hidden="true"><use href="#i-grass"/></svg>Lay eggs</button>
-    <button class="btn sm wet" data-act="cards"><svg class="ic" aria-hidden="true"><use href="#i-water"/></svg>Draw cards</button>
-    <button class="btn sm ghost" id="resetMat">Start over</button>
-  </div>
+  <h3>What each space gives</h3>
+  <p>Your cube goes on the first space without a bird, so each bird you add moves you to a better one. Tap a space to see that turn.</p>
   <div id="log" aria-live="polite"></div>
-  <div class="tip warn"><b>Not confirmed:</b> the rulebook shows these rewards only as a picture, so we couldn’t check the numbers in this demo. Go by your player mat.</div>
+  <div class="mat" id="mat"></div>
+  <p class="small">The optional trade is on the second and fourth spaces, and again when the row is full. You can make it once per action.</p>
 </section>
 
 <section id="cards" data-s>
@@ -211,8 +205,7 @@
     <div class="card forest"><h4>Green side: compete</h4><p>Whoever has most scores most. You need at least one of the thing to score, and fourth and fifth place get nothing. If players tie, add up the places they cover, share the points and round down.</p></div>
     <div class="card wetland"><h4>Blue side: gentler</h4><p>One point for each of the thing you have, up to five. Nobody competes.</p></div>
   </div>
-  <div class="tbl"><table><caption>Points on the green side</caption><thead><tr><th scope="col">Round</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th></tr></thead><tbody id="goalTbl"><tr><td>1</td><td>4</td><td>1</td><td>0</td></tr><tr><td>2</td><td>5</td><td>2</td><td>1</td></tr><tr><td>3*</td><td>6</td><td>3</td><td>2</td></tr><tr><td>4*</td><td>7</td><td>4</td><td>3</td></tr></tbody></table></div>
-  <p class="small">* We couldn’t confirm rounds 3 and 4 in a source. Go by your goal board.</p>
+  <div class="tbl"><table><caption>Points on the green side</caption><thead><tr><th scope="col">Round</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th></tr></thead><tbody id="goalTbl"><tr><td>1</td><td>4</td><td>1</td><td>0</td></tr><tr><td>2</td><td>5</td><td>2</td><td>1</td></tr><tr><td>3</td><td>6</td><td>3</td><td>2</td></tr><tr><td>4</td><td>7</td><td>4</td><td>3</td></tr></tbody></table></div>
 </section>
 
 <section id="scoring" data-s>
@@ -237,6 +230,6 @@
 </section>
 </main>
 <footer><p>Photos, some cropped: <a href="https://www.inaturalist.org/photos/604818948" target="_blank" rel="noopener">Kingfisher</a> by Dimitri Brosens, cut out from its background (CC0), <a href="https://www.inaturalist.org/photos/608996207" target="_blank" rel="noopener">jay</a> by famkoe (CC0), <a href="https://www.inaturalist.org/photos/620159687" target="_blank" rel="noopener">white stork</a> by Mateo Sanchez (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://www.inaturalist.org/photos/605131465" target="_blank" rel="noopener">grey heron</a> by Gregory Wheeler (CC0), <a href="https://www.inaturalist.org/photos/605364562" target="_blank" rel="noopener">robin</a> by Jason Thompson (CC0). Drawings are ours.</p>A fan-made guide to Wingspan, published by Stonemaier Games. Not affiliated with them. The printed rules always win.<br><a href="../">All board games</a></footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
