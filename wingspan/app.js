@@ -11,6 +11,7 @@ function onScroll(){
   $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur=null;$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
   tabs.forEach(a=>a.classList.toggle('active',a.dataset.t===cur));
+  $('.top').classList.toggle('over',scrollY<$('.cover').offsetHeight-60);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
