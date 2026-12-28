@@ -39,9 +39,9 @@ const fact=(t,p)=>`<div class="fact"><strong>${t}</strong>${p?`<p>${p}</p>`:''}<
 function facts(m,n){
   const out=[];
   if(m.rule)out.push(fact(m.rule,m.tasks?'':'There are no task cards in this mission.'));
-  if(m.tasks)out.push(fact(`Lay out ${plural(m.tasks,'task card')}`,
-    m.assign==='one'?'The commander picks one other player, who takes them all.'
-    :m.assign==='share'?'The commander turns them over one at a time and asks each player if they want it. Answer only “yes” or “no”. The commander decides, and may take some too. Nobody may end up with two more tasks than someone else.'
+  if(m.tasks)out.push(fact(`${m.assign==='share'?'Share out':'Lay out'} ${plural(m.tasks,'task card')}`,
+    m.assign==='one'?'Keep them face down. Once everyone has seen their own cards, the commander asks each player if they could take on every task. Answer only “yes” or “no”. The commander picks one of the others, turns the tasks over, and that player must complete them all.'
+    :m.assign==='share'?'The commander turns them over one at a time and asks each player if they want it. Answer only “yes” or “no”. The commander decides, and may take some too. Nobody may end up with two more tasks than someone else.'+(m.order?' The first order token goes with the first task, the second with the next, and so on.':'')
     :'The commander picks first, then everyone in turn.'));
   if(m.order){
     const o=m.order,arrows=o[0][0]==='›',nums=o.filter(x=>/\d/.test(x)).length,help=[];
