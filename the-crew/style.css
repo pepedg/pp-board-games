@@ -26,8 +26,19 @@ main,footer{max-width:64rem;margin:0 auto;padding:0 1.25rem}
 
 /* the astronaut */
 .hero{display:grid;justify-items:center;gap:1.5rem;padding:1rem 0 3rem}
+/* the scene: a sea of space that ends in the page colour */
 body{position:relative}
-body::before{content:"";position:absolute;inset:0 0 auto;height:44rem;z-index:-1;background-image:radial-gradient(circle,#f3efe2 1.3px,transparent 1.8px),radial-gradient(circle,#ffd36b 1px,transparent 1.6px),radial-gradient(circle,#b5cdcb .8px,transparent 1.3px);background-size:173px 211px,257px 193px,97px 131px;background-position:20px 30px,90px 120px,50px 10px;mask-image:linear-gradient(#000 60%,transparent)}
+.scene{--sea:calc(4rem + min(78vw,25rem)*.72);position:absolute;inset:0 0 auto;height:calc(var(--sea) + 13rem);overflow:hidden;z-index:-2;background:linear-gradient(var(--space) 3.5rem,#1f3d5e 35%,#5c4a80 58%,#b5658c 78%)}
+.stars{position:absolute;inset:-4rem;background-image:radial-gradient(circle,#f3efe2 1.4px,transparent 2px),radial-gradient(circle,#ffd36b 1.1px,transparent 1.7px);background-size:173px 211px,257px 193px;background-position:20px 30px,90px 120px;animation:drift 50s linear infinite alternate}
+.far{opacity:.6;background-size:97px 131px,149px 113px;transform:scale(.8);animation-duration:90s}
+@keyframes drift{to{transform:translate(3.5rem,-2.5rem)}}
+.planet{position:absolute;width:min(62vw,24rem);left:max(-14vw,-9rem);top:4.5rem;animation:hover 14s ease-in-out infinite alternate}
+.moon{position:absolute;width:clamp(2.6rem,9vw,4.2rem);right:7%;top:5.5rem;animation:hover 9s ease-in-out infinite alternate-reverse}
+@keyframes hover{from{transform:translateY(-6px) rotate(-2deg)}to{transform:translateY(8px) rotate(3deg)}}
+.sea{position:absolute;inset:calc(var(--sea) - 3rem) 0 -1px}
+.sea svg{position:absolute;left:0;top:0;height:100%;width:max(200%,1500px);animation:roll 26s linear infinite}
+.sea .w2{animation-duration:18s;animation-direction:reverse}.sea .w3{animation-duration:34s}
+@keyframes roll{to{transform:translateX(-50%)}}
 .words{order:2;text-align:center;max-width:27rem}
 .hero h1{font-size:clamp(2.6rem,13vw,4.75rem);font-weight:700;letter-spacing:-.04em;margin-bottom:.8rem}
 .hero p{color:var(--soft);margin-bottom:1.4rem}
@@ -109,6 +120,8 @@ dialog[open]{animation:rise .25s ease-out}
 @media (min-width:48rem){
   .hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:2.5rem 0 5rem}
   .words{order:0;text-align:left;justify-self:start}
+  .scene{--sea:calc(5.5rem + 25rem*.74)}
+  .planet{width:20rem;left:50%;top:3rem}
   dialog{margin:auto;border-radius:1.5rem}
   .rules{grid-template-columns:1fr 1fr;gap:2.75rem 4rem}
   h2{font-size:2.1rem}
