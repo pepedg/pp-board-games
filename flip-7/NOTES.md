@@ -18,6 +18,6 @@
 - **The counter comes first.** It is based on the owner's own "Flip 7 Scorekeeper". Pepe asked for it on 2026-12-28.
 - Names and scores stay in the browser, under the key `flip-7`. `score.js` holds the scoring and nothing else.
 - Brutal Mode has no buttons of its own. "Type the score" accepts negative numbers in With a Vengeance.
-- **Look:** violet, plum, cherry red and gold. Shrikhand for the title, big headings and numbers, Figtree for the rest. Pepe rejected Bagel Fat One (2026-12-28).
+- **Look:** teal, navy, cream and coral. Big Shoulders Display for the title, big headings and numbers, Figtree for the rest. Pepe rejected a rounded typeface and then sent a photo of the With a Vengeance box (2026-12-28), read as wanting the mood of the box. Only a general retro colour range is shared with it. The lettering, scene and layout are ours.
 - **Cover:** our own seven-spot ladybird on a wobbling house of cards, about to add one more, on a spotlit table with cards falling around it. Tap it and it collapses. It shows nothing from the box.
 - **Left out on purpose:** the publisher's logo, card designs and characters. This is a counter and a guide, not a playable copy of the game.
