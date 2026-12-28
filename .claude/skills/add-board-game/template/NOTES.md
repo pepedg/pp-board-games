@@ -12,5 +12,6 @@
 ## Choices
 
 - **Look:** TODO colours and typefaces.
-- **Memorable element:** TODO
+- **Cover:** TODO the scene, and what moves
+- **Photos:** TODO photographer, licence and link for each, or none
 - **Left out on purpose:** TODO
