@@ -5,13 +5,14 @@ Illustrated guides to the rules of board games (fan-made, unofficial). Plain HTM
 - `index.html` and `shelf.css`: the front page, a shelf with one box per game.
 - `wingspan/`: the Wingspan guide. Every game is a folder like this one, and the folder name is its address.
 
+- `flip-7/`: a score counter and guide for Flip 7, the original and With a Vengeance. The game being played is saved in the browser.
 - `the-crew/`: the guide to The Crew: The Quest for Planet Nine. Mission progress is saved in the browser.
 
 A game's folder is a complete website of its own. It shares no styles or scripts with the others, so each can look different and a change to one can't break another.
 
 ## One structure for every game
 
-Every game has the same files, the same five sections (`overview`, `setup`, `turn`, `scoring`, `faq`) and a `NOTES.md` with its sources and design choices. Only the look and the extra sections differ. `node scripts/check.mjs` checks it, also on every pull request.
+Every game has a cover, the same files, the same five sections (`overview`, `setup`, `turn`, `scoring`, `faq`) and a `NOTES.md` with its sources and design choices. Only the look and the extra sections differ. `node scripts/check.mjs` checks it, also on every pull request.
 
 The method is written down as skills that Claude Code loads in this repository:
 
