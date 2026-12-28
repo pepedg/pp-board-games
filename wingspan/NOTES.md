@@ -9,9 +9,8 @@
 |---|---|---|
 | Rules, setup, end of round, scoring | [Base game rulebook](https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Wingspan.pdf), 2019 | Checked 2026-12-28 through a summary of its text, not page by page |
 | Rarer questions | [Publisher's list](https://stonemaiergames.com/games/wingspan/rules/) | Checked 2026-12-28 |
-| Goal points, green side, rounds 1 and 2 | Examples in two rule summaries (Geeky Hobbies, Ultra Board Games) | 1st to 3rd in round 2, 1st and 2nd in round 1 |
-| Goal points, green side, rounds 3 and 4 | No source found | **Not confirmed.** Marked on the page. Compare with the goal board |
-| Rewards per space in the action demo | Only pictured in the rulebook | **Not confirmed.** Marked on the page. Compare with the player mat |
+| Goal points, green side, all four rounds | [Publisher’s photo of a base game set up for four](https://stonemaiergames.com/wp-content/uploads/2025/04/Wingspan-Set-Up-Credit-Tim-Chuon.jpg), which shows the goal board | Read off the photo 2026-12-28. Agrees with the examples in two rule summaries |
+| Reward and optional trade on each space, egg cost per column | The same photo, which shows the player mats | Read off the photo 2026-12-28, on two mats. The mat in the Oceania expansion is different and is not covered |
 
 The owner's link to revision 23 of the rulebook (desktopgames.com.ua) could not be opened from the build environment.
 
@@ -21,7 +20,7 @@ The owner's link to revision 23 of the rulebook (desktopgames.com.ua) could not 
 - **Cover:** a photo of a kingfisher, cut out so that it sits in front of the title, with our own flock behind and reeds swaying in front. The layers move apart when you scroll.
 - **Setup:** our own drawing of the table. Its numbers match the steps.
 - **Icons:** our own set, as `<symbol id="i-...">` in `index.html`.
-- **Demos teach the rule:** the feeder only allows a reroll when the rules do, and eggs need a bird with room.
+- **Demos teach the rule:** the feeder only allows a reroll when the rules do. The mat shows one turn per tap and keeps no totals, at Pepe's request.
 - **Left out on purpose:** the publisher's art, bird cards and texts. Pepe asked for pictures from the manual. They belong to the publisher, so the page links to its rules page and uses open photos instead.
 
 ## Photos

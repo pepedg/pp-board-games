@@ -72,21 +72,29 @@ section{padding:2.6rem 0 1.2rem}
 
 /* mat */
 .mat{background:var(--surface2);border-radius:24px;padding:.6rem;box-shadow:var(--shadow);margin:1rem -.2rem}
-.habrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:.5rem}
-.hablabel{grid-column:1/-1;border:0;border-radius:12px;color:var(--on);font:700 1rem var(--serif);padding:.55rem;display:flex;justify-content:space-between;background:var(--c);min-height:44px;align-items:center;cursor:pointer}
-.hablabel small{font:600 .75rem var(--sans);background:rgba(255,255,255,.25);padding:.15rem .6rem;border-radius:99px}
+.habrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:.55rem}
+.hablabel{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;font:700 1.25rem var(--serif);color:var(--ink)}
+.hablabel .ic{color:var(--c)}.hablabel small{font:400 1rem var(--sans);color:var(--ink2)}
+.costs{margin-top:0;font-size:.95rem;text-align:center;color:var(--ink2);align-items:end;line-height:1.15}
+.costs .hablabel{font:400 1rem var(--sans);color:var(--ink2)}.costs .ic{width:1.1em;height:1.1em;margin:0 0 0 .1em;vertical-align:-.2em}
+.space{position:relative;min-width:0;height:5.3rem;padding:.2rem .1rem;border:2px solid transparent;border-radius:12px;background:var(--surface);color:var(--c);cursor:pointer;display:grid;grid-template:1fr 1.6rem/minmax(0,1fr)}
+.space .ic{margin:0;width:1.2rem;height:1.2rem}
+.space.full{background:none;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+.gain{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:center}
+.trade{display:flex;align-items:center;justify-content:center;gap:2px;margin:0 .2rem;border-top:2px dotted var(--c);color:var(--ink)}.space .trade .ic{width:1.05rem;height:1.05rem}
+.trade i{border:4px solid transparent;border-left:5px solid currentColor;border-right:0}
+.space .bird{display:none;position:absolute;inset:0;margin:auto;width:76%;fill:var(--c)}
+.space.taken .bird{display:block}.space.taken .gain,.space.taken .trade{visibility:hidden}
+.space.on,.space.full.on{border:3px solid var(--c);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+@media(max-width:359px){#log{min-height:13.4rem!important}.space .ic{width:.85rem;height:.85rem}.space .trade .ic{width:.8rem;height:.8rem}.trade{margin:0;gap:1px}.trade i{border-width:3px;border-left-width:4px}}
+.case{font:700 1.35rem var(--serif)}#log ol{margin:.3rem 0 0;padding-left:1.2rem}#log li+li{margin-top:.25rem}
 .forest{--c:var(--forest)}.grass{--c:var(--grass)}.wetland{--c:var(--wet)}
-.grass .hablabel{color:#2a1f00}
 .slot{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;align-content:center;font-size:.62rem;color:var(--ink2);text-align:center;background:color-mix(in srgb,var(--surface) 50%,transparent)}
 .slot.has{background:var(--surface);border:2px solid var(--c)}
-.slot.hl{animation:pulse .6s}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .slot .bird{width:70%;fill:var(--c)}
-.slot .egg{display:inline-block;width:9px;height:12px;background:#fff;border:1px solid #888;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin:1px;animation:pop .4s}
 @keyframes pop{from{transform:scale(0)}}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
-#res{display:flex;justify-content:space-around;font-weight:700;font-size:.9rem;padding:.4rem 0}
-#log{background:var(--surface);border-radius:16px;padding:.9rem 1rem;box-shadow:var(--shadow);min-height:70px;font-size:.95rem}
+#log{background:var(--surface);border-radius:16px;padding:.9rem 1rem;box-shadow:var(--shadow);min-height:10.7rem}
 
 /* feeder */
 .feeder{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
@@ -149,10 +157,10 @@ mark{background:#ffe27a;color:#000}
   
   .rounds{grid-template-columns:repeat(4,1fr)}
   .mat{padding:1rem}
-  .habrow{grid-template-columns:150px repeat(5,1fr);gap:8px}
-  .hablabel{grid-column:auto;flex-direction:column;justify-content:center;gap:.3rem;font-size:1.2rem}
+  .habrow{grid-template-columns:130px repeat(6,1fr);gap:8px}
+  .hablabel{grid-column:auto;flex-direction:column;justify-content:center;align-items:flex-start;gap:.1rem;font-size:1.4rem}.costs{align-items:center}
+  #log{min-height:9.4rem}.space{height:7rem;grid-template-rows:1fr 2rem}.space .ic{width:1.6rem;height:1.6rem}.space .trade .ic{width:1.3rem;height:1.3rem}
   .slot{font-size:.78rem}
-  .controls{grid-template-columns:repeat(5,auto);justify-content:start}
   .anat{grid-template-columns:300px 1fr;align-items:start}
   .score{grid-template-columns:1fr 1fr}
   .powers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
@@ -164,8 +172,7 @@ mark{background:#ffe27a;color:#000}
 h4 .ic{color:var(--forest);width:1.7rem;height:1.7rem}.grass h4 .ic{color:var(--grass)}.wetland h4 .ic{color:var(--wet)}
 .top button .ic,.head button .ic{margin:0}.btn .ic{margin:0}
 .food{display:inline-flex;align-items:center;width:auto;height:auto;border:0;background:none;border-radius:0;color:var(--ink);white-space:nowrap}
-.food .ic,.die .ic,#res .ic{background:#fff;border-radius:50%;padding:.12em}
-#res .ic{color:#8a7a55}#res span{display:inline-flex;align-items:center}
+.food .ic,.die .ic{background:#fff;border-radius:50%;padding:.12em}
 section h3{margin-top:2rem}
 .quick{display:grid;gap:1.4rem}.quick p{margin:0}
 .mini{width:auto;background:none;font-variant-numeric:tabular-nums}.mini th,.mini td{background:none;color:inherit;font:700 1.1rem var(--sans);padding:.35rem .8rem;text-align:center}.mini th{padding-left:0;text-align:left;color:var(--ink2);font-weight:400}.mini tr:last-child>*{border:0}
@@ -238,7 +245,6 @@ figure{margin:1rem 0}.table{display:block;width:100%;height:auto;border-radius:v
 .acts{display:grid;gap:0;margin:1rem 0}
 .card{padding:1.1rem 0 1.1rem 1.1rem;border-left:6px solid var(--c,var(--ink2))}.acts .card{margin-bottom:1.2rem}
 .card h4{font-size:1.5rem;display:flex;align-items:center}.card p:last-child{margin-bottom:0}
-.wetland .hablabel{color:var(--on)}
 .bcard .art{padding:0;width:84%;object-fit:cover}
 section{scroll-margin-top:.5rem}
 footer a{display:inline;padding:0}footer>a{display:inline-block;padding:.8rem}

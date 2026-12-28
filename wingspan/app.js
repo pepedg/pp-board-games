@@ -47,39 +47,28 @@ $('#runRounds').onclick=async()=>{
   }
 };
 
-/* interactive mat: rewards by birds already in the row (0 to 5). Not confirmed, see NOTES.md */
-const HAB=[{id:'forest',act:'food',name:'Forest',ic:'tree',cls:'forest',gives:[1,1,2,2,3,3]},{id:'grass',act:'eggs',name:'Grassland',ic:'grass',cls:'grass',gives:[2,2,3,3,4,4]},{id:'wet',act:'cards',name:'Wetland',ic:'water',cls:'wetland',gives:[1,1,2,2,3,3]}];
-const EGGCOST=[0,1,1,2,2],LIMIT=3;
-let mat,food,cards;
-const n=(k,w)=>`${k} ${w}${k===1?'':'s'}`;
-const say=t=>{$('#log').innerHTML=t};
-const birds=()=>HAB.flatMap(h=>mat[h.id]);
-function resetMat(){mat={forest:[],grass:[],wet:[]};food=cards=0;drawMat();say('Start by adding a few birds to a row.')}
-function drawMat(hl){
-  $('#mat').innerHTML=HAB.map(h=>`<div class="habrow ${h.cls}"><button class="hablabel" data-h="${h.id}"><span>${ic(h.ic)}${h.name}</span><small>Add a bird</small></button>${EGGCOST.map((cost,i)=>{
-    const b=mat[h.id][i];
-    return `<div class="slot ${b?'has':''} ${hl===h.id+i?'hl':''}">${b?`<svg class="bird" viewBox="0 0 64 40" aria-hidden="true"><use href="#birdsym"/></svg><div>${'<span class="egg"></span>'.repeat(b.eggs)}</div>`:`<span class="cost">${cost?n(cost,'egg'):'free'}</span>`}</div>`}).join('')}</div>`).join('')
-    +`<div id="res"><span>${ic('egg')}${n(birds().reduce((a,b)=>a+b.eggs,0),'egg')}</span><span>${ic('seed')}${food} food</span><span>${ic('card')}${n(cards,'card')}</span></div>`;
-  $$('.hablabel').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.h,row=mat[id];
-    if(row.length===5)return say('This row is full. Five birds is the most it can hold.');
-    row.push({eggs:0});drawMat(id+(row.length-1));$(`[data-h=${id}]`).focus();
-    const c=EGGCOST[row.length-1];say(`Bird ${row.length} in this row. In a real game it costs its food${c?` and <b>${n(c,'egg')}</b>`:' and no eggs'}.`)});
+/* the mat: what a space gives, by birds already in the row (0 to 5). Every tap shows one turn from scratch.
+   Checked against the publisher's photo of the mat, see NOTES.md */
+const plural=(k,w)=>`${k} ${w}${k===1?'':'s'}`;
+const HAB=[
+  {name:'Forest',ic:'tree',cls:'forest',act:'Gain food',gives:[1,1,2,2,3,3],get:'die',give:'card',take:k=>`Take <b>${k===1?'1 die':k+' dice'}</b> from the feeder and gain the matching food.`,trade:'give up 1 bird card for 1 more die',label:k=>`${k} food`},
+  {name:'Grassland',ic:'grass',cls:'grass',act:'Lay eggs',gives:[2,2,3,3,4,4],get:'egg',give:'seed',take:k=>`Lay <b>${plural(k,'egg')}</b> on any birds with room.`,trade:'pay 1 food of any type for 1 more egg',label:k=>plural(k,'egg')},
+  {name:'Wetland',ic:'water',cls:'wetland',act:'Draw cards',gives:[1,1,2,2,3,3],get:'card',give:'egg',take:k=>`Draw <b>${plural(k,'card')}</b> from the tray or the deck.`,trade:'give up 1 egg for 1 more card',label:k=>plural(k,'card')}
+];
+const TRADE=[1,3,5],EGGCOST=[0,1,1,2,2];
+$('#mat').innerHTML=`<div class="habrow costs"><span class="hablabel">Eggs to play a bird here</span>${EGGCOST.map(c=>`<span>${c?c+ic('egg'):'free'}</span>`).join('')}<span>row full</span></div>`
+  +HAB.map((h,r)=>`<div class="habrow ${h.cls}" role="group" aria-label="${h.name}"><span class="hablabel"><span>${ic(h.ic)}${h.name}</span><small>${h.act}</small></span>${h.gives.map((g,k)=>
+    `<button class="space${k===5?' full':''}" data-r="${r}" data-k="${k}" aria-label="${h.name}, ${plural(k,'bird')} in the row: ${h.label(g)}${TRADE.includes(k)?`. Optional: ${h.trade}`:''}"><span class="gain">${ic(h.get).repeat(g)}</span>${TRADE.includes(k)?`<span class="trade">${ic(h.give)}<i></i>${ic(h.get)}</span>`:''}<svg class="bird" viewBox="0 0 64 40" aria-hidden="true"><use href="#birdsym"/></svg></button>`).join('')}</div>`).join('');
+function showSpace(r,k){
+  const h=HAB[r];
+  $$('.space').forEach(s=>{
+    const same=+s.dataset.r===r,i=+s.dataset.k;
+    s.classList.toggle('on',same&&i===k);s.classList.toggle('taken',same&&i<k);s.setAttribute('aria-pressed',same&&i===k);
+  });
+  $('#log').innerHTML=`<b class="case">${h.name} with ${k?plural(k,'bird'):'no birds'}</b><ol><li>${h.take(h.gives[k])}</li>${TRADE.includes(k)?`<li class="opt"><b>Optional:</b> ${h.trade}.</li>`:''}${k?`<li>${k===1?'Its bird may use its brown power.':`Its ${k} birds may use brown powers, right to left.`}</li>`:''}</ol>`;
 }
-$$('[data-act]').forEach(b=>b.onclick=()=>{
-  const h=HAB.find(h=>h.act===b.dataset.act),k=mat[h.id].length,got=h.gives[k];
-  const then=k?` Then ${k===1?'its bird':`its ${k} birds, right to left,`} may use brown powers.`:'';
-  if(h.act==='food'){food+=got;say(`With ${n(k,'bird')} in the forest you take <b>${got} food</b>.${then}`)}
-  if(h.act==='cards'){cards+=got;say(`With ${n(k,'bird')} in the wetland you draw <b>${n(got,'card')}</b>.${then}`)}
-  if(h.act==='eggs'){
-    let laid=0;
-    for(;laid<got;laid++){const free=birds().filter(x=>x.eggs<LIMIT).sort((a,b)=>a.eggs-b.eggs)[0];if(!free)break;free.eggs++}
-    say(birds().length?`With ${n(k,'bird')} in the grassland you may lay <b>${n(got,'egg')}</b>, on any of your birds.${laid<got?` Only ${laid} fit here, so the rest are lost.`:''}${then}`:'Eggs need a bird to sit on. Add one first.');
-  }
-  drawMat();
-});
-$('#resetMat').onclick=resetMat;
-resetMat();
+$$('.space').forEach(s=>s.onclick=()=>showSpace(+s.dataset.r,+s.dataset.k));
+showSpace(0,1);
 
 /* bird card hotspots */
 function sel(i){$$('.hot').forEach(h=>h.classList.toggle('sel',h.dataset.i==i));$$('#anat li').forEach(l=>l.classList.toggle('sel',l.dataset.i==i))}
