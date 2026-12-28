@@ -95,6 +95,15 @@ app.addEventListener('click',e=>{
 });
 render();
 
-/* the house of cards */
-const tower=$('#tower');let t;
-tower.onclick=()=>{clearTimeout(t);tower.classList.add('down');t=setTimeout(()=>tower.classList.remove('down'),1500)};
+/* the cover: turn over a seventh card. It busts if its number is already on the table */
+const TABLE=[12,3,9,5,8,11],FREE=[7,1,2,4,6,10],card=$('#seventh');let busy=false;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const squash=(from,to)=>card.animate({transform:[`scaleX(${from})`,`scaleX(${to})`]},{duration:130,easing:to?'ease-out':'ease-in',fill:'forwards'}).finished;
+$('#deal').onclick=async()=>{
+  if(busy)return;busy=true;
+  const bust=Math.random()<.5,from=(bust?TABLE:FREE).filter(n=>n!==+$('#drawn').textContent),n=from[Math.floor(Math.random()*from.length)];
+  if(!calm()){await squash(1,0);card.classList.add('turned');await squash(0,1);await new Promise(r=>setTimeout(r,260));await squash(1,0);card.classList.remove('turned')}
+  $('#drawn').textContent=n;$('#call').textContent=bust?'Bust!':'Flip 7!';$('#deal').setAttribute('aria-label',`${n}. ${bust?'Bust':'Flip 7'}. Turn over another card`);
+  if(!calm())await squash(0,1);
+  busy=false;
+};

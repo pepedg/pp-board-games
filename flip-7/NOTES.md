@@ -19,5 +19,5 @@
 - Names and scores stay in the browser, under the key `flip-7`. `score.js` holds the scoring and nothing else.
 - Brutal Mode has no buttons of its own. "Type the score" accepts negative numbers in With a Vengeance.
 - **Look:** teal, navy, cream and coral. Big Shoulders Display for the title, big headings and numbers, Figtree for the rest. Pepe rejected a rounded typeface and then sent a photo of the With a Vengeance box (2026-12-28), read as wanting the mood of the box. Only a general retro colour range is shared with it. The lettering, scene and layout are ours.
-- **Cover:** our own seven-spot ladybird on a wobbling house of cards, about to add one more, on a spotlit table with cards falling around it. Tap it and it collapses. It shows nothing from the box.
+- **Cover:** flat inks, rays and printed dots, like an old card box. Six cards on the table and a hand turning the seventh. Tap it for another card, which may bust. Pepe rejected an invented ladybird on a house of cards, because it had nothing to do with the game (2026-12-28). Drawn by us, and none of it is taken from the box.
 - **Left out on purpose:** the publisher's logo, card designs and characters. This is a counter and a guide, not a playable copy of the game.
