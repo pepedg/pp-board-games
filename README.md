@@ -5,8 +5,7 @@ Illustrated guides to the rules of board games (fan-made, unofficial). Plain HTM
 - `index.html` and `shelf.css`: the front page, a shelf with one box per game.
 - `wingspan/`: the Wingspan guide. Every game is a folder like this one, and the folder name is its address.
 
-- `the-crew/`: the guide to The Crew: The Quest for Planet Nine, with progress for each username.
-- `progress-api/`: a small Cloudflare Worker that shares that progress between devices. Optional, see its README.
+- `the-crew/`: the guide to The Crew: The Quest for Planet Nine. Mission progress is saved in the browser.
 
 A game's folder is a complete website of its own. It shares no styles or scripts with the others, so each can look different and a change to one can't break another.
 

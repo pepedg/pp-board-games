@@ -1,9 +1,8 @@
 import {MISSIONS} from './missions.js?v=2';
-import {API} from './config.js?v=1';
-import {load,save,current,pick,names,sync,validName} from './progress.js?v=1';
+import {load,save} from './progress.js?v=2';
 
 const $=s=>document.querySelector(s);
-const route=$('#route'),dlg=$('#mission'),pdlg=$('#player');
+const route=$('#route'),dlg=$('#mission');
 let open=0;
 
 /* ---- the route ---- */
@@ -32,7 +31,6 @@ function draw(){
   $('#tally').textContent=`${done} of 50 completed${tries?`, ${plural(tries,'attempt')}`:''}`;
   $('#next').href=`#mission-${next||50}`;
   $('#next').textContent=next?`Open mission ${next}`:'All 50 done. Look back at mission 50';
-  $('#whoName').textContent=current()||'Add username';
   if(open)drawLog();
 }
 
@@ -69,7 +67,7 @@ function show(n){
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;$('#mTitle').focus();
 }
-function log(change){const e=load()[open]||{tries:0,done:false};save(open,{...e,...change(e)});draw();push()}
+function log(change){const e=load()[open]||{tries:0,done:false};save(open,{...e,...change(e)});draw()}
 $('#more').onclick=()=>log(e=>({tries:Math.min(e.tries+1,999)}));
 $('#less').onclick=()=>log(e=>({tries:Math.max(e.tries-1,0)}));
 $('#done').onclick=()=>log(e=>({done:!e.done,tries:e.done?e.tries:Math.max(e.tries,1)}));
@@ -85,29 +83,7 @@ dlg.addEventListener('close',()=>{const n=open;open=0;if(fromHash())history.repl
   const li=stops[n-1];if(li){li.scrollIntoView({block:'nearest'});li.firstChild.focus({preventScroll:true})}});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 
-/* ---- who is playing ---- */
-$('#pHelp').textContent=API?'No password. Anyone who types this username can see and change its progress, so don’t use anything private.':'Progress is saved in this browser only.';
-function players(){
-  const box=$('#pList');box.textContent='';
-  const all=names().filter(n=>n!==current());if(!all.length)return;
-  const h=document.createElement('h3');h.textContent='On this device';box.append(h);
-  for(const n of all){const b=document.createElement('button');b.type='button';
-    const a=document.createElement('span'),c=document.createElement('span');a.textContent=n;c.textContent=`${Object.values(load(n)).filter(e=>e.done).length} of 50`;
-    b.append(a,c);b.onclick=()=>choose(n);box.append(b)}
-}
-function choose(n){pick(n);pdlg.close();draw();push()}
-$('#who').onclick=()=>{$('#pName').value=current();$('#pError').textContent='';players();pdlg.showModal()};
-$('#pForm').onsubmit=e=>{e.preventDefault();const n=$('#pName').value.trim();
-  if(!validName(n)){$('#pError').textContent='Use 2 to 20 letters, numbers, hyphens or underscores.';$('#pName').focus();return}
-  choose(n)};
-
-/* ---- shared progress ---- */
-let timer;
-function push(){clearTimeout(timer);timer=setTimeout(async()=>{if(await sync())draw()},600)}
-addEventListener('online',push);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)push()});
-
 /* ---- astronaut ---- */
 let turns=0;$('#rider').onclick=()=>{$('#rider svg').style.transform=`rotate(${++turns*360}deg)`};
 
-draw();read();push();
+draw();read();

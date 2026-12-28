@@ -5,7 +5,7 @@ import {join,dirname,normalize} from 'node:path';
 
 const FILES=['index.html','style.css','app.js','NOTES.md'];
 const SECTIONS=['overview','setup','turn','scoring','faq'];
-const NOT_GAMES=['scripts','progress-api','node_modules'];
+const NOT_GAMES=['scripts','node_modules'];
 const root=process.argv[2]||'.';
 const problems=[];
 const read=p=>readFileSync(join(root,p),'utf8');

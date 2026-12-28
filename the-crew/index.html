@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
-<script type="module" src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#missions">Skip to the missions</a>
@@ -46,7 +46,6 @@
 <header class="bar">
   <a class="home" href="../" aria-label="All games">All games</a>
   <nav aria-label="On this page"><a href="#missions">Missions</a><a href="#rules">Rules</a></nav>
-  <button id="who" type="button"><svg aria-hidden="true"><use href="#helmet"/></svg><span id="whoName">Add username</span></button>
 </header>
 
 <main>
@@ -91,6 +90,7 @@
   <p class="story">Want the story too? Read each mission’s entry in the game’s logbook, or see this <a href="https://boardgamegeek.com/filepage/192805/the-crew-visual-logbook-unofficial-english-transla" target="_blank" rel="noopener">unofficial fan translation on BoardGameGeek</a>.</p>
   <details class="legend" open><summary>What the icons mean</summary><ul><li><svg class="ic" aria-hidden="true"><use href="#i-task"/></svg>Task card to win</li><li><svg class="ic" aria-hidden="true"><use href="#i-order"/></svg>Tasks have a set order</li><li><svg class="ic" aria-hidden="true"><use href="#i-commander"/></svg>Commander decides</li><li><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Rocket, beats every colour</li><li><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>Show one card</li><li><svg class="ic" aria-hidden="true"><use href="#i-wait"/></svg>No radio until a later trick</li><li><svg class="ic" aria-hidden="true"><use href="#i-dead"/></svg>Dead zone: show a card without a token</li><li><svg class="ic" aria-hidden="true"><use href="#i-sos"/></svg>Distress signal: all pass a card</li><li><svg class="ic" aria-hidden="true"><use href="#i-rule"/></svg>Special rule</li></ul></details>
   <ol class="route" id="route"></ol>
+  <p class="saved">Your progress is saved in this browser, on this device only. Clearing the browser’s website data deletes it.</p>
 </section>
 
 <section id="rules">
@@ -135,16 +135,5 @@
   <div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="following">Next</button></div>
 </div></dialog>
 
-<dialog id="player" aria-labelledby="pTitle"><div class="sheet">
-  <div class="dhead"><h2 id="pTitle">Who’s flying?</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
-  <form id="pForm" novalidate>
-    <label for="pName">Username</label>
-    <input id="pName" name="username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" aria-describedby="pHelp pError">
-    <p id="pError" role="alert"></p>
-    <p id="pHelp"></p>
-    <button class="go">Use this username</button>
-  </form>
-  <div id="pList"></div>
-</div></dialog>
 </body>
 </html>
