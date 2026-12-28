@@ -100,7 +100,7 @@ $('#runPow').onclick=async()=>{
 
 /* feeder */
 const FACES=['🐛','🌾','🐟','🍒','🐭','🐛/🌾'];
-const fe=$('#feeder');
+const fe=$('#dice');
 function rollAll(){fe.innerHTML='';for(let i=0;i<5;i++){const d=document.createElement('div');d.className='die rolling';d.style.fontSize='1.2rem';d.textContent=FACES[Math.floor(Math.random()*6)];fe.appendChild(d)}
 }
 $('#roll').onclick=rollAll;

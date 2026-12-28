@@ -10,11 +10,16 @@ Illustrated guides to the rules of board games (fan-made, unofficial). Plain HTM
 
 A game's folder is a complete website of its own. It shares no styles or scripts with the others, so each can look different and a change to one can't break another.
 
-## Add a game
+## One structure for every game
 
-1. Create a folder with an `index.html`. Use a short lowercase name, such as `catan`. Don't rename it later, because links and QR codes point to it.
-2. Keep its styles and scripts in the same folder, with relative links (`style.css`, not `/style.css`). Link back to the shelf with `../`.
-3. Add an `<li>` at the top of the pile in `index.html`. Set the box colour with `--box` and the title typeface with `--title`. White text must be readable on the colour.
+Every game has the same files, the same five sections (`overview`, `setup`, `turn`, `scoring`, `faq`) and a `NOTES.md` with its sources and design choices. Only the look and the extra sections differ. `node scripts/check.mjs` checks it, also on every pull request.
+
+The method is written down as skills that Claude Code loads in this repository:
+
+- `.claude/skills/board-games`: how the guides are built, and how to edit them.
+- `.claude/skills/add-board-game`: how to add a game step by step, with a starter folder.
+
+To add a game, ask Claude for it by name, or follow that skill yourself.
 
 ## Publishing
 
