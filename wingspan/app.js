@@ -11,6 +11,7 @@ function onScroll(){
   $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur=null;$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
   tabs.forEach(a=>a.classList.toggle('active',a.dataset.t===cur));
+  const c=$('.cover');if(scrollY<c.offsetHeight&&!matchMedia('(prefers-reduced-motion:reduce)').matches)c.style.setProperty('--s',(scrollY/c.offsetHeight).toFixed(3));
   $('.top').classList.toggle('over',scrollY<$('.cover').offsetHeight-60);
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
